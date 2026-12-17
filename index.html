@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaviCap: Uniform and Comprehensive View Sampling with Augmented Reality Navigation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
+</head>
+
+<body class="min-h-screen text-gray-700">
+    <main class="p-4 max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl pt-4">
+            <span class="font-bold">NaviCap</span>: Uniform and Comprehensive View Sampling with Augmented Reality Navigation
+        </h1>
+        <h2 class="pt-2 text-lg">
+            IEEE Transactions on Visualization and Computer Graphics (TVCG)
+        </h2>
+
+        <section id="resources" class="text-sm py-4 flex flex-wrap justify-center gap-2"></section>
+        <section id="authors" class="grid grid-cols-4 gap-t-2 pt-6 max-w-2xl mx-auto"></section>
+
+        <figure id="teaser" class="pt-8 pb-4 md:px-10">
+            <img class="w-screen" src="figs/teaser.jpg" alt="Overview of NaviCap">
+            <figcaption class="text-justify pt-2 text-sm">
+                (a) NaviCap guides users to unseen regions for comprehensive view sampling. It builds on IntelliCap, which performs online 3D reconstruction to identify spatially missing areas and uses object detection with LLM‑ranked scores to prioritize important objects that require angular view sampling. On top of this strategy, NaviCap introduces a spatial navigation module driven by screen‑space information gain and spatial information gain to direct users toward unseen areas and to determine when coverage is sufficient to end the session. (b) Comparison of the resulting view synthesis quality.
+            </figcaption>
+        </figure>
+
+        <section id="abstract" class="py-4 text-justify">
+            <h3 class="section-heading">Abstract</h3>
+            <p>
+                While novel view synthesis has enabled photorealistic 3D scene reconstruction, its fidelity remains fundamentally bound by the quality and coverage of the captured images. High-quality reconstruction relies on uniform and comprehensive view sampling, yet collecting such ideal images without guidance remains challenging in practice. Previous approaches improved coverage by identifying and visualizing scanned areas and objects, but these methods did not provide algorithms to detect non‑captured regions or to guide navigation towards them. We propose NaviCap, a uniform and comprehensive view sampling system that addresses these missing components. Our method calculates screen‑space and spatial information gain to monitor how informatively the user captures the scene and to identify the  regions of highest information gain in 3D space. To align future undersampled view-synthesis results with regions that still need to be scanned, we introduce a blur-based visualization technique that remains unobtrusive and adds minimal visual augmentation. We further propose an evaluation method for spatial view sampling consistency across participants. Our results demonstrate that our navigation approach improves view sampling strategies compared with methods without navigation support.
+            </p>
+        </section>
+
+        <section id="bibtex" class="max-w-4xl mx-auto py-4 space-x-2 text-left">
+            <h3 class="section-heading">BibTeX</h3>
+            <div class="mx-auto bg-gray-800 px-4 rounded-md shadow-lg relative">
+                <div class="flex justify-between items-center py-4 rounded-t-lg">
+                    <span class="text-xs font-semibold text-gray-400">BibTex</span>
+                    <button
+                        id="copyButton"
+                        class="text-xs font-semibold text-gray-400 btn-copy hover:text-gray-200"
+                        data-clipboard-target="#codeBlock"
+                        onclick="copyCodeToClipboard()">Copy</button>
+                </div>
+                <pre class="text-sm text-white overflow-x-auto scrollbar-hide">
+<code id="codeBlock" class="block pb-4">@article{yasunaga2027navicap,
+    author={Yasunaga, Ayaka and Saito, Hideo and Schmalstieg, Dieter and Mori, Shohei},
+    journal={IEEE Transactions on Visualization and Computer Graphics (TVCG)},
+    title={NaviCap: Uniform and Comprehensive View Sampling with Augmented Reality Navigation},
+    year={2027},
+    note={to appear}
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="acknowledgement" class="pt-4 text-justify text-sm text-gray-600">
+            <h3 class="section-heading">Acknowledgement</h3>
+            <p>
+                This work was supported by the Alexander von Humboldt Foundation funded by the German Federal Ministry of Research, Technology and Space, the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence Strategy – EXC 2120/2– 390831618, and partly by a grant from JST Support for Pioneering Research Initiated by the Next Generation (# JPMJSP2123). The authors also thank Nina Doerr for her helpful advice on the workshop-style study. 
+            </p>
+        </section>
+    </main>
+
+    <script src="info.js"></script>
+    <script>
+        const ENABLED_LINKS = ['Xplore'];
+        document.querySelectorAll('#resources a').forEach((a) => {
+            const label = a.textContent.toLowerCase();
+            if (ENABLED_LINKS.some((name) => label.includes(name.toLowerCase()))) return;
+            a.removeAttribute('href');
+            a.setAttribute('role', 'link');
+            a.setAttribute('aria-disabled', 'true');
+            a.classList.add('coming-soon');
+        });
+    </script>
+    <script>
+        document.querySelectorAll('#authors h2').forEach((h2) => {
+            h2.childNodes.forEach((n) => {
+                if (n.nodeType === Node.TEXT_NODE) n.textContent = n.textContent.replace(/,\s*$/, '');
+            });
+        });
+    </script>
+
+    <footer class="mt-20 border-t border-slate-200 text-xs text-slate-500">
+        <div class="mx-auto max-w-4xl px-4 py-6 text-center">
+            &copy; <span id="year"></span> Ayaka Yasunaga
+        </div>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script>
+        function copyCodeToClipboard() {
+            const copyText = document.getElementById('codeBlock').innerText;
+            navigator.clipboard.writeText(copyText).then(() => {
+                const copyButton = document.getElementById('copyButton');
+                copyButton.textContent = 'Copied!';
+                setTimeout(() => { copyButton.textContent = 'Copy'; }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>

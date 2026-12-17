@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --accent: #2780e3;
+    --accent-hover: #165ba8;
+    --font-sans: "Source Sans 3", "Source Sans Pro", Calibri, Candara, Arial, sans-serif;
+    --font-mono: "Fira Code", Menlo, Consolas, monospace;
+    --bg: #f7f7f7;
+    --text: #1e2124;
+    --line: rgba(30, 33, 36, 0.12);
+    --tint-blue: #5b7590;
+    --tint-blue-pale: #d2dce6;
+    --button-gradient: linear-gradient(120deg, #f3ece2, #e8e5ef 50%, #d5e6e3);
+}
+
+html, body.text-gray-700 { background-color: var(--bg); color: var(--text); }
+
+html, body { font-family: var(--font-sans); }
+
+code, kbd, pre, samp { font-family: var(--font-mono); }
+
+#authors a { color: var(--accent); }
+#authors a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+#resources a {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+    padding: 0.6rem 1.35rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, border-color 0.45s ease, background-color 0.45s ease;
+}
+#resources a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--button-gradient);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+#resources a:hover {
+    opacity: 1;
+    color: var(--text);
+    background-color: #e8e5ef;
+    border-color: #d5e6e3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(91, 117, 144, 0.25);
+}
+#resources a:hover::before { opacity: 1; }
+#resources a:active { transform: translateY(0); box-shadow: none; }
+
+#resources a.coming-soon { opacity: 0.6; pointer-events: none; }
+
+#bibtex .bg-gray-800 {
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+#bibtex pre { color: var(--text); }
+#bibtex .text-gray-400 { color: #6b7280; }
+#bibtex #copyButton:hover { color: var(--text); }
+
+.section-heading {
+    text-align: left;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.1;
+    margin-bottom: 0.65rem;
+}
+
+#acknowledgement .section-heading { color: var(--text); }
+
+#teaser { margin-top: clamp(1rem, 2.5vw, 1.75rem); }
+#abstract, #video, #bibtex, #acknowledgement {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+#abstract p { line-height: 1.55; }
+#acknowledgement p { line-height: 1.55; }
+#teaser figcaption { line-height: 1.45; }
+main { padding-bottom: clamp(1.75rem, 4vw, 3rem); }
+
+#bibtex > * { margin-left: 0; }
+#bibtex .bg-gray-800 > div > span { visibility: hidden; }
+
+#bibtex #copyButton {
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    background: var(--bg);
+    color: var(--text);
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#bibtex #copyButton:hover { background: var(--tint-blue-pale); border-color: var(--tint-blue); }
+
+#authors h2 sup:not(:first-child) { margin-left: 1.25em; }
+
+#authors sup { white-space: nowrap; }
+
+@media (min-width: 700px) {
+    #authors a { white-space: nowrap; }
+}
+
+#authors h2 { color: var(--text); }
+
+#bibtex .bg-gray-800 > div:first-child {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.75rem;
+    padding: 0;
+}
+#bibtex .bg-gray-800 > div:first-child > span { display: none; }
+#bibtex pre { padding-top: 1rem; font-size: 0.8125rem; line-height: 1.5; }
